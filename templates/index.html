@@ -1,0 +1,864 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>SMILE HR - Training & Documentation</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 110px;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #f1f5f9;
+            color: #334155;
+        }
+
+        /* HEADER */
+
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 85px;
+            background: #17365d;
+            color: white;
+            padding: 15px 30px;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 27px;
+            color: white;
+        }
+
+        .header p {
+            margin: 5px 0 0;
+            font-size: 12px;
+            color: #cbd5e1;
+            letter-spacing: 1.5px;
+        }
+
+        .header-right {
+            font-size: 14px;
+            color: #e2e8f0;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            position: fixed;
+            top: 85px;
+            left: 0;
+            bottom: 0;
+            width: 250px;
+            background: #1e293b;
+            padding: 20px 12px;
+            overflow-y: auto;
+        }
+
+        .menu-title {
+            color: #94a3b8;
+            font-size: 11px;
+            font-weight: bold;
+            letter-spacing: 1.5px;
+            margin: 20px 12px 10px;
+        }
+
+        .sidebar a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #e2e8f0;
+            text-decoration: none;
+            padding: 12px;
+            margin-bottom: 5px;
+            border-radius: 7px;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background: #334155;
+            color: white;
+        }
+
+        .menu-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        /* MAIN CONTENT */
+
+        .main-content {
+            margin-left: 250px;
+            padding: 110px 30px 30px;
+            min-height: 100vh;
+        }
+
+        .page-title {
+            color: #17365d;
+            font-size: 28px;
+            margin: 0 0 8px;
+        }
+
+        .page-description {
+            color: #64748b;
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+
+        /* STATISTICS */
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+        }
+
+        .stat-number {
+            font-size: 38px;
+            font-weight: bold;
+            color: #17365d;
+        }
+
+        .stat-label {
+            margin-top: 5px;
+            font-size: 15px;
+            color: #64748b;
+        }
+
+        /* PANEL */
+
+        .panel {
+            background: white;
+            padding: 25px;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+        }
+
+        .panel h2 {
+            color: #17365d;
+            font-size: 22px;
+            margin: 0 0 12px;
+        }
+
+        .panel p {
+            color: #64748b;
+            line-height: 1.7;
+        }
+
+        /* MODULE GRID */
+
+        .module-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .module-card {
+            display: block;
+            text-decoration: none;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-top: 5px solid var(--module-color);
+            border-radius: 10px;
+            padding: 20px;
+            color: #334155;
+            transition: 0.2s;
+        }
+
+        .module-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+        }
+
+        .module-number {
+            color: var(--module-color);
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .module-card h3 {
+            font-size: 17px;
+            margin: 12px 0 8px;
+            color: var(--module-color);
+        }
+
+        .module-card p {
+            font-size: 14px;
+            margin: 0;
+        }
+
+        /* DIAGRAM */
+
+        .diagram-container {
+            width: 100%;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 15px;
+            overflow: hidden;
+        }
+
+        .diagram-image {
+            display: block;
+            width: 100%;
+            height: auto;
+            object-fit: contain;
+            margin: auto;
+            cursor: zoom-in;
+        }
+
+        .business-image {
+            max-width: 1050px;
+        }
+
+        .diagram-actions {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .diagram-actions button,
+        .diagram-actions a {
+            display: inline-block;
+            background: #17365d;
+            color: white;
+            padding: 11px 20px;
+            border: none;
+            border-radius: 7px;
+            text-decoration: none;
+            font-family: inherit;
+            font-size: 14px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .diagram-actions button:hover,
+        .diagram-actions a:hover {
+            background: #2563eb;
+        }
+
+        /* MODULE DETAILS */
+
+        .module-heading {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .module-badge {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 55px;
+            height: 55px;
+            border-radius: 10px;
+            color: white;
+            font-size: 23px;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .module-heading h2 {
+            margin: 0;
+        }
+
+        .module-heading p {
+            margin: 5px 0 0;
+        }
+
+        .function-list {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        .function-item {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-left: 4px solid var(--module-color);
+            border-radius: 7px;
+            padding: 16px;
+            font-size: 15px;
+        }
+
+        /* IMAGE VIEWER */
+
+        .image-viewer {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: rgba(15, 23, 42, 0.96);
+            flex-direction: column;
+        }
+
+        .image-viewer.open {
+            display: flex;
+        }
+
+        .viewer-toolbar {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding: 15px;
+            color: white;
+        }
+
+        .viewer-toolbar button {
+            border: none;
+            border-radius: 6px;
+            padding: 10px 18px;
+            background: #334155;
+            color: white;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        .viewer-toolbar button:hover {
+            background: #2563eb;
+        }
+
+        .viewer-content {
+            flex: 1;
+            min-height: 0;
+            overflow: auto;
+            padding: 20px;
+        }
+
+        .viewer-content img {
+            display: block;
+            width: 100%;
+            height: auto;
+            margin: auto;
+            background: white;
+        }
+
+        /* FOOTER */
+
+        .footer {
+            text-align: center;
+            color: #64748b;
+            font-size: 13px;
+            padding: 25px 10px;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 1200px) {
+
+            .module-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+        }
+
+        @media (max-width: 768px) {
+
+            .header {
+                padding: 15px;
+            }
+
+            .header-right {
+                display: none;
+            }
+
+            .sidebar {
+                position: relative;
+                top: 85px;
+                bottom: auto;
+                width: 100%;
+                max-height: 250px;
+            }
+
+            .main-content {
+                margin-left: 0;
+                padding: 105px 15px 20px;
+            }
+
+            .module-grid,
+            .function-list {
+                grid-template-columns: 1fr;
+            }
+
+            .panel {
+                padding: 15px;
+            }
+
+            .stat-card {
+                padding: 15px;
+            }
+
+            .diagram-container {
+                padding: 5px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header class="header">
+
+        <div>
+            <h1>SMILE HR</h1>
+            <p>TRAINING & DOCUMENTATION</p>
+        </div>
+
+        <div class="header-right">
+            Human Resource Management
+        </div>
+
+    </header>
+
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="menu-title">OVERVIEW</div>
+
+        <a href="#home" class="active">
+            Trang chủ
+        </a>
+
+        <a href="#function-map">
+            Sơ đồ chức năng
+        </a>
+
+        <a href="#business-flow">
+            Quy trình nghiệp vụ
+        </a>
+
+        <div class="menu-title">HR MODULES</div>
+
+        {% for module in modules %}
+
+        <a href="#{{ module.id }}">
+
+            <span class="menu-dot"
+                  style="background: {{ module.color }}">
+            </span>
+
+            {{ module.number }}. {{ module.name }}
+
+        </a>
+
+        {% endfor %}
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-content">
+
+        <!-- HOME -->
+
+        <section id="home">
+
+            <h1 class="page-title">
+                SMILE HR Training
+            </h1>
+
+            <p class="page-description">
+                Tài liệu đào tạo, tổng quan chức năng
+                và quy trình nghiệp vụ của hệ thống
+                quản lý nhân sự SMILE HR.
+            </p>
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+
+                    <div class="stat-number">
+                        08
+                    </div>
+
+                    <div class="stat-label">
+                        Phân hệ chức năng
+                    </div>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <div class="stat-number">
+                        02
+                    </div>
+
+                    <div class="stat-label">
+                        Sơ đồ tổng quan
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- MODULE OVERVIEW -->
+
+        <section class="panel">
+
+            <h2>Tổng quan các phân hệ</h2>
+
+            <p>
+                Chọn một phân hệ để xem
+                các chức năng nghiệp vụ tương ứng.
+            </p>
+
+            <div class="module-grid">
+
+                {% for module in modules %}
+
+                <a href="#{{ module.id }}"
+                   class="module-card"
+                   style="--module-color: {{ module.color }}">
+
+                    <div class="module-number">
+                        {{ module.number }}
+                    </div>
+
+                    <h3>{{ module.name }}</h3>
+
+                    <p>{{ module.description }}</p>
+
+                </a>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+
+        <!-- DIAGRAM 01 -->
+
+        <section id="function-map" class="panel">
+
+            <h2>01. Sơ đồ chức năng SMILE HR</h2>
+
+            <p>
+                Tổng quan các phân hệ và nhóm chức năng
+                chính trong hệ thống SMILE HR.
+            </p>
+
+            <div class="diagram-container">
+
+                <img
+                    src="images/function_map.webp"
+                    class="diagram-image"
+                    alt="Sơ đồ chức năng SMILE HR"
+                    onclick="openImage(this.src)"
+                >
+
+            </div>
+
+            <div class="diagram-actions">
+
+                <button
+                    onclick="openImage('images/function_map.webp')">
+
+                    Xem toàn màn hình
+
+                </button>
+
+                <a href="images/function_map.webp"
+                   download="SMILE_HR_Function_Map.webp">
+
+                    Tải sơ đồ
+
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- DIAGRAM 02 -->
+
+        <section id="business-flow" class="panel">
+
+            <h2>02. Quy trình nghiệp vụ SMILE HR</h2>
+
+            <p>
+                Sơ đồ thể hiện mối liên kết nghiệp vụ
+                và dữ liệu giữa các phân hệ,
+                từ tuyển dụng đến tính lương và báo cáo.
+            </p>
+
+            <div class="diagram-container">
+
+                <img
+                    src="images/business_flow.webp"
+                    class="diagram-image business-image"
+                    alt="Sơ đồ liên kết nghiệp vụ SMILE HR"
+                    onclick="openImage(this.src)"
+                >
+
+            </div>
+
+            <div class="diagram-actions">
+
+                <button
+                    onclick="openImage('images/business_flow.webp')">
+
+                    Xem toàn màn hình
+
+                </button>
+
+                <a href="images/business_flow.webp"
+                   download="SMILE_HR_Business_Process.webp">
+
+                    Tải sơ đồ
+
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- MODULE DETAILS -->
+
+        {% for module in modules %}
+
+        <section id="{{ module.id }}"
+                 class="panel"
+                 style="--module-color: {{ module.color }}">
+
+            <div class="module-heading">
+
+                <div class="module-badge"
+                     style="background: {{ module.color }}">
+
+                    {{ module.number }}
+
+                </div>
+
+                <div>
+
+                    <h2>{{ module.name }}</h2>
+
+                    <p>{{ module.description }}</p>
+
+                </div>
+
+            </div>
+
+            <h3>Các chức năng chính</h3>
+
+            <div class="function-list">
+
+                {% for function in module.functions %}
+
+                <div class="function-item">
+
+                    {{ loop.index }}. {{ function }}
+
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+        {% endfor %}
+
+
+        <!-- FOOTER -->
+
+        <footer class="footer">
+
+            SMILE HR Training & Documentation
+            | Tài liệu đào tạo nội bộ
+
+        </footer>
+
+    </main>
+
+
+    <!-- FULL SCREEN IMAGE VIEWER -->
+
+    <div id="imageViewer" class="image-viewer">
+
+        <div class="viewer-toolbar">
+
+            <button onclick="zoomImage(-20)">
+                −
+            </button>
+
+            <span id="zoomLevel">100%</span>
+
+            <button onclick="zoomImage(20)">
+                +
+            </button>
+
+            <button onclick="resetZoom()">
+                Khôi phục
+            </button>
+
+            <button onclick="closeImage()">
+                Đóng ✕
+            </button>
+
+        </div>
+
+        <div class="viewer-content">
+
+            <img id="viewerImage"
+                 alt="Xem sơ đồ SMILE HR">
+
+        </div>
+
+    </div>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        let currentZoom = 100;
+
+        function openImage(src) {
+
+            const viewer =
+                document.getElementById("imageViewer");
+
+            const image =
+                document.getElementById("viewerImage");
+
+            image.src = src;
+
+            viewer.classList.add("open");
+
+            document.body.style.overflow = "hidden";
+
+            resetZoom();
+
+        }
+
+        function closeImage() {
+
+            document.getElementById("imageViewer")
+                .classList.remove("open");
+
+            document.body.style.overflow = "";
+
+        }
+
+        function zoomImage(amount) {
+
+            currentZoom = Math.max(
+                30,
+                Math.min(300, currentZoom + amount)
+            );
+
+            document.getElementById("viewerImage")
+                .style.width = currentZoom + "%";
+
+            document.getElementById("zoomLevel")
+                .textContent = currentZoom + "%";
+
+        }
+
+        function resetZoom() {
+
+            currentZoom = 100;
+
+            document.getElementById("viewerImage")
+                .style.width = "100%";
+
+            document.getElementById("zoomLevel")
+                .textContent = "100%";
+
+            document.querySelector(".viewer-content")
+                .scrollTo(0, 0);
+
+        }
+
+        document.addEventListener("keydown", function(event) {
+
+            if (event.key === "Escape") {
+
+                closeImage();
+
+            }
+
+        });
+
+        const menuLinks =
+            document.querySelectorAll(".sidebar a");
+
+        menuLinks.forEach(function(link) {
+
+            link.addEventListener("click", function() {
+
+                menuLinks.forEach(function(item) {
+
+                    item.classList.remove("active");
+
+                });
+
+                link.classList.add("active");
+
+            });
+
+        });
+
+    </script>
+
+</body>
+
+</html>
