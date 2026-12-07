@@ -3,6 +3,14 @@
 <html lang="vi">
 
 <head>
+    <script>
+    const url = new URL(window.location.href);
+
+    if (url.searchParams.has("utm_source")) {
+        url.searchParams.delete("utm_source");
+        window.history.replaceState(null, "", url.toString());
+    }
+</script>
     <meta charset="UTF-8">
 
     <meta name="viewport"
