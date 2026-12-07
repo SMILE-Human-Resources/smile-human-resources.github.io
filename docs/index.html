@@ -3,25 +3,23 @@
 <html lang="vi">
 
 <head>
-    <script>
-    const url = new URL(window.location.href);
-
-    if (url.searchParams.has("utm_source")) {
-        url.searchParams.delete("utm_source");
-        window.history.replaceState(null, "", url.toString());
-    }
-</script>
     <meta charset="UTF-8">
-
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>SMILE HR - Training & Documentation</title>
 
     <link rel="stylesheet" href="css/style.css">
 
-    <style>
+    <script>
+        const url = new URL(window.location.href);
 
+        if (url.searchParams.has("utm_source")) {
+            url.searchParams.delete("utm_source");
+            window.history.replaceState(null, "", url.toString());
+        }
+    </script>
+
+    <style>
         * {
             box-sizing: border-box;
         }
@@ -38,7 +36,7 @@
             color: #334155;
         }
 
-        /* HEADER */
+        /* ================= HEADER ================= */
 
         .header {
             position: fixed;
@@ -73,7 +71,7 @@
             color: #e2e8f0;
         }
 
-        /* SIDEBAR */
+        /* ================= SIDEBAR ================= */
 
         .sidebar {
             position: fixed;
@@ -120,7 +118,7 @@
             flex-shrink: 0;
         }
 
-        /* MAIN CONTENT */
+        /* ================= MAIN ================= */
 
         .main-content {
             margin-left: 250px;
@@ -140,7 +138,7 @@
             margin-bottom: 25px;
         }
 
-        /* STATISTICS */
+        /* ================= STATISTICS ================= */
 
         .stats-grid {
             display: grid;
@@ -169,7 +167,7 @@
             color: #64748b;
         }
 
-        /* PANEL */
+        /* ================= PANEL ================= */
 
         .panel {
             background: white;
@@ -191,7 +189,7 @@
             line-height: 1.7;
         }
 
-        /* MODULE GRID */
+        /* ================= MODULE GRID ================= */
 
         .module-grid {
             display: grid;
@@ -202,7 +200,7 @@
         .module-card {
             display: block;
             text-decoration: none;
-            background: #ffffff;
+            background: white;
             border: 1px solid #e2e8f0;
             border-top: 5px solid var(--module-color);
             border-radius: 10px;
@@ -233,28 +231,64 @@
             margin: 0;
         }
 
-        /* DIAGRAM */
+        /* ================= SVG DIAGRAM ================= */
 
         .diagram-container {
             width: 100%;
-            background: #ffffff;
+            background: white;
             border: 1px solid #e2e8f0;
             border-radius: 10px;
             padding: 15px;
-            overflow: hidden;
+            overflow: auto;
         }
 
-        .diagram-image {
+        .diagram-svg {
             display: block;
             width: 100%;
             height: auto;
-            object-fit: contain;
             margin: auto;
-            cursor: zoom-in;
+            font-family: "Segoe UI", Arial, sans-serif;
+            user-select: none;
         }
 
-        .business-image {
+        .business-svg {
             max-width: 1050px;
+        }
+
+        .diagram-node {
+            cursor: pointer;
+            outline: none;
+        }
+
+        .diagram-node rect {
+            transition: filter 0.15s, stroke-width 0.15s;
+        }
+
+        .diagram-node:hover rect,
+        .diagram-node:focus rect {
+            filter: brightness(1.06);
+            stroke-width: 3;
+        }
+
+        .diagram-node text {
+            pointer-events: none;
+        }
+
+        .diagram-edge {
+            cursor: help;
+        }
+
+        .diagram-edge:hover .visible-edge,
+        .diagram-edge:focus .visible-edge {
+            stroke-width: 4;
+            stroke: #2563eb;
+        }
+
+        .diagram-hint {
+            text-align: center;
+            font-size: 13px;
+            color: #64748b;
+            margin-top: 15px;
         }
 
         .diagram-actions {
@@ -265,27 +299,55 @@
             margin-top: 20px;
         }
 
-        .diagram-actions button,
-        .diagram-actions a {
-            display: inline-block;
+        .diagram-actions button {
             background: #17365d;
             color: white;
             padding: 11px 20px;
             border: none;
             border-radius: 7px;
-            text-decoration: none;
             font-family: inherit;
             font-size: 14px;
             cursor: pointer;
             transition: 0.2s;
         }
 
-        .diagram-actions button:hover,
-        .diagram-actions a:hover {
+        .diagram-actions button:hover {
             background: #2563eb;
         }
 
-        /* MODULE DETAILS */
+        /* ================= TOOLTIP ================= */
+
+        .diagram-tooltip {
+            position: fixed;
+            display: none;
+            width: max-content;
+            max-width: min(330px, calc(100vw - 24px));
+            background: #1e293b;
+            color: white;
+            border: 1px solid #475569;
+            border-radius: 10px;
+            padding: 15px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+            pointer-events: none;
+            z-index: 20000;
+        }
+
+        .tooltip-title {
+            font-size: 15px;
+            font-weight: bold;
+            color: #93c5fd;
+            padding-bottom: 9px;
+            margin-bottom: 9px;
+            border-bottom: 1px solid #475569;
+        }
+
+        .tooltip-description {
+            font-size: 14px;
+            line-height: 1.6;
+            white-space: pre-line;
+        }
+
+        /* ================= MODULE DETAILS ================= */
 
         .module-heading {
             display: flex;
@@ -330,9 +392,9 @@
             font-size: 15px;
         }
 
-        /* IMAGE VIEWER */
+        /* ================= FULLSCREEN VIEWER ================= */
 
-        .image-viewer {
+        .diagram-viewer {
             display: none;
             position: fixed;
             inset: 0;
@@ -341,7 +403,7 @@
             flex-direction: column;
         }
 
-        .image-viewer.open {
+        .diagram-viewer.open {
             display: flex;
         }
 
@@ -376,15 +438,16 @@
             padding: 20px;
         }
 
-        .viewer-content img {
+        .viewer-content svg {
             display: block;
-            width: 100%;
             height: auto;
-            margin: auto;
+            max-width: none;
             background: white;
+            margin: auto;
+            border-radius: 8px;
         }
 
-        /* FOOTER */
+        /* ================= FOOTER ================= */
 
         .footer {
             text-align: center;
@@ -394,18 +457,15 @@
             border-top: 1px solid #e2e8f0;
         }
 
-        /* RESPONSIVE */
+        /* ================= RESPONSIVE ================= */
 
         @media (max-width: 1200px) {
-
             .module-grid {
                 grid-template-columns: repeat(2, minmax(0, 1fr));
             }
-
         }
 
         @media (max-width: 768px) {
-
             .header {
                 padding: 15px;
             }
@@ -432,10 +492,7 @@
                 grid-template-columns: 1fr;
             }
 
-            .panel {
-                padding: 15px;
-            }
-
+            .panel,
             .stat-card {
                 padding: 15px;
             }
@@ -444,18 +501,18 @@
                 padding: 5px;
             }
 
+            .diagram-container .diagram-svg {
+                min-width: 850px;
+            }
         }
-
     </style>
-
 </head>
 
 <body>
 
-    <!-- HEADER -->
+    <!-- ================= HEADER ================= -->
 
     <header class="header">
-
         <div>
             <h1>SMILE HR</h1>
             <p>TRAINING & DOCUMENTATION</p>
@@ -464,11 +521,9 @@
         <div class="header-right">
             Human Resource Management
         </div>
-
     </header>
 
-
-    <!-- SIDEBAR -->
+    <!-- ================= SIDEBAR ================= -->
 
     <aside class="sidebar">
 
@@ -588,12 +643,9 @@
 
     </aside>
 
-
-    <!-- MAIN CONTENT -->
+    <!-- ================= MAIN CONTENT ================= -->
 
     <main class="main-content">
-
-        <!-- HOME -->
 
         <section id="home">
 
@@ -623,9 +675,7 @@
 
                 <div class="stat-card">
 
-                    <div class="stat-number">
-                        02
-                    </div>
+                    <div class="stat-number">02</div>
 
                     <div class="stat-label">
                         Sơ đồ tổng quan
@@ -637,16 +687,15 @@
 
         </section>
 
-
-        <!-- MODULE OVERVIEW -->
+        <!-- ================= MODULE OVERVIEW ================= -->
 
         <section class="panel">
 
             <h2>Tổng quan các phân hệ</h2>
 
             <p>
-                Chọn một phân hệ để xem
-                các chức năng nghiệp vụ tương ứng.
+                Chọn một phân hệ để xem các chức năng
+                nghiệp vụ tương ứng.
             </p>
 
             <div class="module-grid">
@@ -785,8 +834,7 @@
 
         </section>
 
-
-        <!-- DIAGRAM 01 -->
+        <!-- ================= FUNCTION MAP ================= -->
 
         <section id="function-map" class="panel">
 
@@ -799,37 +847,34 @@
 
             <div class="diagram-container">
 
-                <img
-                    src="images/function_map.webp"
-                    class="diagram-image"
-                    alt="Sơ đồ chức năng SMILE HR"
-                    onclick="openImage(this.src)"
-                >
+                <svg id="functionMap"
+                     class="diagram-svg"
+                     viewBox="0 0 1500 760"
+                     xmlns="http://www.w3.org/2000/svg">
+                </svg>
 
+            </div>
+
+            <div class="diagram-hint">
+                Đưa chuột vào từng chức năng để xem ghi chú.
+                Nhấn vào ô để giữ nội dung ghi chú.
             </div>
 
             <div class="diagram-actions">
 
-                <button
-                    onclick="openImage('images/function_map.webp')">
-
+                <button onclick="openDiagram('functionMap')">
                     Xem toàn màn hình
-
                 </button>
 
-                <a href="images/function_map.webp"
-                   download="SMILE_HR_Function_Map.webp">
-
-                    Tải sơ đồ
-
-                </a>
+                <button onclick="downloadDiagram('functionMap')">
+                    Tải sơ đồ SVG
+                </button>
 
             </div>
 
         </section>
 
-
-        <!-- DIAGRAM 02 -->
+        <!-- ================= BUSINESS FLOW ================= -->
 
         <section id="business-flow" class="panel">
 
@@ -843,37 +888,34 @@
 
             <div class="diagram-container">
 
-                <img
-                    src="images/business_flow.webp"
-                    class="diagram-image business-image"
-                    alt="Sơ đồ liên kết nghiệp vụ SMILE HR"
-                    onclick="openImage(this.src)"
-                >
+                <svg id="businessFlow"
+                     class="diagram-svg business-svg"
+                     viewBox="0 0 1200 1000"
+                     xmlns="http://www.w3.org/2000/svg">
+                </svg>
 
+            </div>
+
+            <div class="diagram-hint">
+                Đưa chuột vào phân hệ hoặc đường nối
+                để xem giải thích nghiệp vụ.
             </div>
 
             <div class="diagram-actions">
 
-                <button
-                    onclick="openImage('images/business_flow.webp')">
-
+                <button onclick="openDiagram('businessFlow')">
                     Xem toàn màn hình
-
                 </button>
 
-                <a href="images/business_flow.webp"
-                   download="SMILE_HR_Business_Process.webp">
-
-                    Tải sơ đồ
-
-                </a>
+                <button onclick="downloadDiagram('businessFlow')">
+                    Tải sơ đồ SVG
+                </button>
 
             </div>
 
         </section>
 
-
-        <!-- MODULE DETAILS -->
+        <!-- ================= MODULE DETAILS ================= -->
 
         
 
@@ -891,11 +933,8 @@
                 </div>
 
                 <div>
-
                     <h2>Recruitment</h2>
-
                     <p>Tuyển dụng</p>
-
                 </div>
 
             </div>
@@ -906,7 +945,8 @@
 
                 
 
-                <div class="function-item">
+                <div class="function-item"
+                     title="Khai báo, lưu trữ và quản lý thông tin ứng viên.">
 
                     1. Hồ sơ ứng viên
 
@@ -914,7 +954,8 @@
 
                 
 
-                <div class="function-item">
+                <div class="function-item"
+                     title="Theo dõi quá trình tuyển dụng và kết quả ứng viên.">
 
                     2. Quản lý tuyển dụng
 
@@ -922,7 +963,8 @@
 
                 
 
-                <div class="function-item">
+                <div class="function-item"
+                     title="Lập kế hoạch tuyển dụng theo nhu cầu nhân sự.">
 
                     3. Kế hoạch tuyển dụng
 
@@ -950,11 +992,8 @@
                 </div>
 
                 <div>
-
                     <h2>Profile</h2>
-
                     <p>Hồ sơ nhân sự</p>
-
                 </div>
 
             </div>
@@ -965,7 +1004,8 @@
 
                 
 
-                <div class="function-item">
+                <div class="function-item"
+                     title="Quản lý thông tin cá nhân và hồ sơ nhân viên.">
 
                     1. Hồ sơ nhân viên
 
@@ -973,7 +1013,8 @@
 
                 
 
-                <div class="function-item">
+                <div class="function-item"
+                     title="Theo dõi thời gian thử việc và vị trí kiêm nhiệm.">
 
                     2. Thử việc và kiêm nhiệm
 
@@ -981,7 +1022,8 @@
 
                 
 
-                <div class="function-item">
+                <div class="function-item"
+                     title="Quản lý nghiệp vụ điều chuyển nhân viên.">
 
                     3. Điều chuyển nhân sự
 
@@ -1009,11 +1051,8 @@
                 </div>
 
                 <div>
-
                     <h2>Employees</h2>
-
                     <p>Quản lý nhân viên</p>
-
                 </div>
 
             </div>
@@ -1024,7 +1063,8 @@
 
                 
 
-                <div class="function-item">
+                <div class="function-item"
+                     title="Quản lý phép năm, ngày nghỉ và nghỉ bù.">
 
                     1. Quỹ ngày và chế độ
 
@@ -1032,7 +1072,8 @@
 
                 
 
-                <div class="function-item">
+                <div class="function-item"
+                     title="Tra cứu thông tin phục vụ quản lý nhân viên.">
 
                     2. Thông tin nhân viên
 
@@ -1040,7 +1081,8 @@
 
                 
 
-                <div class="function-item">
+                <div class="function-item"
+                     title="Theo dõi thời hạn hợp đồng, visa và chứng chỉ.">
 
                     3. Theo dõi thời hạn
 
@@ -1048,7 +1090,8 @@
 
                 
 
-                <div class="function-item">
+                <div class="function-item"
+                     title="Quản lý kế hoạch và lịch đào tạo nhân viên.">
 
                     4. Quản lý đào tạo
 
@@ -1076,11 +1119,8 @@
                 </div>
 
                 <div>
-
                     <h2>TimeKeeping</h2>
-
                     <p>Giờ vào ra</p>
-
                 </div>
 
             </div>
@@ -1091,7 +1131,8 @@
 
                 
 
-                <div class="function-item">
+                <div class="function-item"
+                     title="Tiếp nhận dữ liệu giờ vào ra từ máy chấm công.">
 
                     1. Lấy dữ liệu
 
@@ -1099,17 +1140,10 @@
 
                 
 
-                <div class="function-item">
+                <div class="function-item"
+                     title="Kiểm tra đi muộn, về sớm và thiếu lượt chấm công.">
 
                     2. Kiểm tra chấm công
-
-                </div>
-
-                
-
-                <div class="function-item">
-
-                    3. Điều chỉnh dữ liệu
 
                 </div>
 
@@ -1135,11 +1169,8 @@
                 </div>
 
                 <div>
-
                     <h2>Roster</h2>
-
                     <p>Phân ca</p>
-
                 </div>
 
             </div>
@@ -1150,7 +1181,8 @@
 
                 
 
-                <div class="function-item">
+                <div class="function-item"
+                     title="Thiết lập lịch và ca làm việc cho nhân viên.">
 
                     1. Phân ca làm việc
 
@@ -1158,7 +1190,8 @@
 
                 
 
-                <div class="function-item">
+                <div class="function-item"
+                     title="Lập kế hoạch và điều chỉnh suất ăn nhân viên.">
 
                     2. Quản lý suất ăn
 
@@ -1186,11 +1219,8 @@
                 </div>
 
                 <div>
-
                     <h2>Attendance Record</h2>
-
                     <p>Tổng hợp bảng công</p>
-
                 </div>
 
             </div>
@@ -1201,7 +1231,8 @@
 
                 
 
-                <div class="function-item">
+                <div class="function-item"
+                     title="Tổng hợp dữ liệu phục vụ tính ngày công.">
 
                     1. Tính công
 
@@ -1209,7 +1240,8 @@
 
                 
 
-                <div class="function-item">
+                <div class="function-item"
+                     title="Xem kết quả tổng hợp công theo kỳ.">
 
                     2. Bảng công tổng hợp
 
@@ -1217,7 +1249,8 @@
 
                 
 
-                <div class="function-item">
+                <div class="function-item"
+                     title="Kiểm tra dữ liệu công của nhân viên theo từng ngày.">
 
                     3. Bảng công chi tiết
 
@@ -1245,11 +1278,8 @@
                 </div>
 
                 <div>
-
                     <h2>Salary</h2>
-
                     <p>Tiền lương</p>
-
                 </div>
 
             </div>
@@ -1260,7 +1290,8 @@
 
                 
 
-                <div class="function-item">
+                <div class="function-item"
+                     title="Quản lý các khoản thu nhập và khấu trừ.">
 
                     1. Thu nhập và khấu trừ
 
@@ -1268,7 +1299,8 @@
 
                 
 
-                <div class="function-item">
+                <div class="function-item"
+                     title="Tính lương dựa trên bảng công và chế độ áp dụng.">
 
                     2. Tính lương
 
@@ -1276,7 +1308,8 @@
 
                 
 
-                <div class="function-item">
+                <div class="function-item"
+                     title="Xem kết quả tiền lương của nhân viên.">
 
                     3. Phiếu lương
 
@@ -1304,11 +1337,8 @@
                 </div>
 
                 <div>
-
                     <h2>Reports</h2>
-
                     <p>Báo cáo</p>
-
                 </div>
 
             </div>
@@ -1319,7 +1349,8 @@
 
                 
 
-                <div class="function-item">
+                <div class="function-item"
+                     title="Tổng hợp và tra cứu thông tin nhân sự.">
 
                     1. Báo cáo nhân sự
 
@@ -1327,7 +1358,8 @@
 
                 
 
-                <div class="function-item">
+                <div class="function-item"
+                     title="Theo dõi kết quả chấm công của nhân viên.">
 
                     2. Báo cáo chấm công
 
@@ -1335,7 +1367,8 @@
 
                 
 
-                <div class="function-item">
+                <div class="function-item"
+                     title="Tổng hợp kết quả tiền lương.">
 
                     3. Báo cáo tiền lương
 
@@ -1349,9 +1382,6 @@
 
         
 
-
-        <!-- FOOTER -->
-
         <footer class="footer">
 
             SMILE HR Training & Documentation
@@ -1361,137 +1391,1113 @@
 
     </main>
 
+    <!-- ================= TOOLTIP ================= -->
 
-    <!-- FULL SCREEN IMAGE VIEWER -->
+    <div id="diagramTooltip"
+         class="diagram-tooltip"
+         role="tooltip">
 
-    <div id="imageViewer" class="image-viewer">
+        <div id="tooltipTitle"
+             class="tooltip-title">
+        </div>
+
+        <div id="tooltipDescription"
+             class="tooltip-description">
+        </div>
+
+    </div>
+
+    <!-- ================= FULLSCREEN ================= -->
+
+    <div id="diagramViewer"
+         class="diagram-viewer">
 
         <div class="viewer-toolbar">
 
-            <button onclick="zoomImage(-20)">
-                −
-            </button>
+            <button onclick="zoomDiagram(-20)">−</button>
 
             <span id="zoomLevel">100%</span>
 
-            <button onclick="zoomImage(20)">
-                +
-            </button>
+            <button onclick="zoomDiagram(20)">+</button>
 
             <button onclick="resetZoom()">
                 Khôi phục
             </button>
 
-            <button onclick="closeImage()">
+            <button onclick="closeDiagram()">
                 Đóng ✕
             </button>
 
         </div>
 
-        <div class="viewer-content">
-
-            <img id="viewerImage"
-                 alt="Xem sơ đồ SMILE HR">
-
+        <div id="viewerContent"
+             class="viewer-content">
         </div>
 
     </div>
 
-
-    <!-- JAVASCRIPT -->
+    <!-- ================= JAVASCRIPT ================= -->
 
     <script>
 
+        // Lấy dữ liệu từ app.py
+
+        const MODULES = [{"color": "#2563EB", "description": "Tuy\u1ec3n d\u1ee5ng", "functions": ["H\u1ed3 s\u01a1 \u1ee9ng vi\u00ean", "Qu\u1ea3n l\u00fd tuy\u1ec3n d\u1ee5ng", "K\u1ebf ho\u1ea1ch tuy\u1ec3n d\u1ee5ng"], "id": "recruitment", "name": "Recruitment", "notes": ["Khai b\u00e1o, l\u01b0u tr\u1eef v\u00e0 qu\u1ea3n l\u00fd th\u00f4ng tin \u1ee9ng vi\u00ean.", "Theo d\u00f5i qu\u00e1 tr\u00ecnh tuy\u1ec3n d\u1ee5ng v\u00e0 k\u1ebft qu\u1ea3 \u1ee9ng vi\u00ean.", "L\u1eadp k\u1ebf ho\u1ea1ch tuy\u1ec3n d\u1ee5ng theo nhu c\u1ea7u nh\u00e2n s\u1ef1."], "number": "01"}, {"color": "#0891B2", "description": "H\u1ed3 s\u01a1 nh\u00e2n s\u1ef1", "functions": ["H\u1ed3 s\u01a1 nh\u00e2n vi\u00ean", "Th\u1eed vi\u1ec7c v\u00e0 ki\u00eam nhi\u1ec7m", "\u0110i\u1ec1u chuy\u1ec3n nh\u00e2n s\u1ef1"], "id": "profile", "name": "Profile", "notes": ["Qu\u1ea3n l\u00fd th\u00f4ng tin c\u00e1 nh\u00e2n v\u00e0 h\u1ed3 s\u01a1 nh\u00e2n vi\u00ean.", "Theo d\u00f5i th\u1eddi gian th\u1eed vi\u1ec7c v\u00e0 v\u1ecb tr\u00ed ki\u00eam nhi\u1ec7m.", "Qu\u1ea3n l\u00fd nghi\u1ec7p v\u1ee5 \u0111i\u1ec1u chuy\u1ec3n nh\u00e2n vi\u00ean."], "number": "02"}, {"color": "#059669", "description": "Qu\u1ea3n l\u00fd nh\u00e2n vi\u00ean", "functions": ["Qu\u1ef9 ng\u00e0y v\u00e0 ch\u1ebf \u0111\u1ed9", "Th\u00f4ng tin nh\u00e2n vi\u00ean", "Theo d\u00f5i th\u1eddi h\u1ea1n", "Qu\u1ea3n l\u00fd \u0111\u00e0o t\u1ea1o"], "id": "employees", "name": "Employees", "notes": ["Qu\u1ea3n l\u00fd ph\u00e9p n\u0103m, ng\u00e0y ngh\u1ec9 v\u00e0 ngh\u1ec9 b\u00f9.", "Tra c\u1ee9u th\u00f4ng tin ph\u1ee5c v\u1ee5 qu\u1ea3n l\u00fd nh\u00e2n vi\u00ean.", "Theo d\u00f5i th\u1eddi h\u1ea1n h\u1ee3p \u0111\u1ed3ng, visa v\u00e0 ch\u1ee9ng ch\u1ec9.", "Qu\u1ea3n l\u00fd k\u1ebf ho\u1ea1ch v\u00e0 l\u1ecbch \u0111\u00e0o t\u1ea1o nh\u00e2n vi\u00ean."], "number": "03"}, {"color": "#DC2626", "description": "Gi\u1edd v\u00e0o ra", "functions": ["L\u1ea5y d\u1eef li\u1ec7u", "Ki\u1ec3m tra ch\u1ea5m c\u00f4ng"], "id": "timekeeping", "name": "TimeKeeping", "notes": ["Ti\u1ebfp nh\u1eadn d\u1eef li\u1ec7u gi\u1edd v\u00e0o ra t\u1eeb m\u00e1y ch\u1ea5m c\u00f4ng.", "Ki\u1ec3m tra \u0111i mu\u1ed9n, v\u1ec1 s\u1edbm v\u00e0 thi\u1ebfu l\u01b0\u1ee3t ch\u1ea5m c\u00f4ng."], "number": "04"}, {"color": "#D97706", "description": "Ph\u00e2n ca", "functions": ["Ph\u00e2n ca l\u00e0m vi\u1ec7c", "Qu\u1ea3n l\u00fd su\u1ea5t \u0103n"], "id": "roster", "name": "Roster", "notes": ["Thi\u1ebft l\u1eadp l\u1ecbch v\u00e0 ca l\u00e0m vi\u1ec7c cho nh\u00e2n vi\u00ean.", "L\u1eadp k\u1ebf ho\u1ea1ch v\u00e0 \u0111i\u1ec1u ch\u1ec9nh su\u1ea5t \u0103n nh\u00e2n vi\u00ean."], "number": "05"}, {"color": "#0D9488", "description": "T\u1ed5ng h\u1ee3p b\u1ea3ng c\u00f4ng", "functions": ["T\u00ednh c\u00f4ng", "B\u1ea3ng c\u00f4ng t\u1ed5ng h\u1ee3p", "B\u1ea3ng c\u00f4ng chi ti\u1ebft"], "id": "attendance", "name": "Attendance Record", "notes": ["T\u1ed5ng h\u1ee3p d\u1eef li\u1ec7u ph\u1ee5c v\u1ee5 t\u00ednh ng\u00e0y c\u00f4ng.", "Xem k\u1ebft qu\u1ea3 t\u1ed5ng h\u1ee3p c\u00f4ng theo k\u1ef3.", "Ki\u1ec3m tra d\u1eef li\u1ec7u c\u00f4ng c\u1ee7a nh\u00e2n vi\u00ean theo t\u1eebng ng\u00e0y."], "number": "06"}, {"color": "#4F46E5", "description": "Ti\u1ec1n l\u01b0\u01a1ng", "functions": ["Thu nh\u1eadp v\u00e0 kh\u1ea5u tr\u1eeb", "T\u00ednh l\u01b0\u01a1ng", "Phi\u1ebfu l\u01b0\u01a1ng"], "id": "salary", "name": "Salary", "notes": ["Qu\u1ea3n l\u00fd c\u00e1c kho\u1ea3n thu nh\u1eadp v\u00e0 kh\u1ea5u tr\u1eeb.", "T\u00ednh l\u01b0\u01a1ng d\u1ef1a tr\u00ean b\u1ea3ng c\u00f4ng v\u00e0 ch\u1ebf \u0111\u1ed9 \u00e1p d\u1ee5ng.", "Xem k\u1ebft qu\u1ea3 ti\u1ec1n l\u01b0\u01a1ng c\u1ee7a nh\u00e2n vi\u00ean."], "number": "07"}, {"color": "#64748B", "description": "B\u00e1o c\u00e1o", "functions": ["B\u00e1o c\u00e1o nh\u00e2n s\u1ef1", "B\u00e1o c\u00e1o ch\u1ea5m c\u00f4ng", "B\u00e1o c\u00e1o ti\u1ec1n l\u01b0\u01a1ng"], "id": "reports", "name": "Reports", "notes": ["T\u1ed5ng h\u1ee3p v\u00e0 tra c\u1ee9u th\u00f4ng tin nh\u00e2n s\u1ef1.", "Theo d\u00f5i k\u1ebft qu\u1ea3 ch\u1ea5m c\u00f4ng c\u1ee7a nh\u00e2n vi\u00ean.", "T\u1ed5ng h\u1ee3p k\u1ebft qu\u1ea3 ti\u1ec1n l\u01b0\u01a1ng."], "number": "09"}];
+
+        const SVG_NS = "http://www.w3.org/2000/svg";
+
         let currentZoom = 100;
+        let tooltipPinned = false;
 
-        function openImage(src) {
+        // =============================================
+        // TẠO PHẦN TỬ SVG
+        // =============================================
 
-            const viewer =
-                document.getElementById("imageViewer");
+        function svgElement(tag, attributes = {}, content = null) {
 
-            const image =
-                document.getElementById("viewerImage");
+            const element = document.createElementNS(SVG_NS, tag);
 
-            image.src = src;
+            Object.entries(attributes).forEach(([key, value]) => {
+                element.setAttribute(key, value);
+            });
 
-            viewer.classList.add("open");
+            if (content !== null) {
+                element.textContent = content;
+            }
+
+            return element;
+        }
+
+        // =============================================
+        // MÀU NỀN NHẠT CHO CÁC NHÁNH
+        // =============================================
+
+        function lightColor(hex, amount = 0.85) {
+
+            const value = hex.replace("#", "");
+
+            const r = parseInt(value.substring(0, 2), 16);
+            const g = parseInt(value.substring(2, 4), 16);
+            const b = parseInt(value.substring(4, 6), 16);
+
+            return `rgb(
+                ${Math.round(r + (255 - r) * amount)},
+                ${Math.round(g + (255 - g) * amount)},
+                ${Math.round(b + (255 - b) * amount)}
+            )`;
+        }
+
+        // =============================================
+        // TOOLTIP
+        // =============================================
+
+        function showTooltip(event, title, description) {
+
+            const tooltip =
+                document.getElementById("diagramTooltip");
+
+            document.getElementById("tooltipTitle")
+                .textContent = title;
+
+            document.getElementById("tooltipDescription")
+                .textContent = description;
+
+            tooltip.style.display = "block";
+
+            moveTooltip(event);
+        }
+
+        function moveTooltip(event) {
+
+            const tooltip =
+                document.getElementById("diagramTooltip");
+
+            let x = event.clientX + 18;
+            let y = event.clientY + 18;
+
+            if (x + tooltip.offsetWidth > window.innerWidth - 10) {
+                x = event.clientX - tooltip.offsetWidth - 18;
+            }
+
+            if (y + tooltip.offsetHeight > window.innerHeight - 10) {
+                y = event.clientY - tooltip.offsetHeight - 18;
+            }
+
+            tooltip.style.left = Math.max(10, x) + "px";
+            tooltip.style.top = Math.max(10, y) + "px";
+        }
+
+        function hideTooltip(force = false) {
+
+            if (tooltipPinned && !force) {
+                return;
+            }
+
+            document.getElementById("diagramTooltip")
+                .style.display = "none";
+
+            tooltipPinned = false;
+        }
+
+        function attachTooltip(element, title, description) {
+
+            element.setAttribute("data-title", title);
+            element.setAttribute("data-description", description);
+            element.setAttribute("tabindex", "0");
+            element.setAttribute("role", "button");
+            element.setAttribute(
+                "aria-label",
+                title + ": " + description
+            );
+        }
+
+        // Sử dụng event delegation để tooltip vẫn hoạt động
+        // khi sao chép sơ đồ vào cửa sổ toàn màn hình.
+
+        document.addEventListener("pointerover", function(event) {
+
+            const node = event.target.closest("[data-title]");
+
+            if (!node || tooltipPinned) return;
+
+            showTooltip(
+                event,
+                node.dataset.title,
+                node.dataset.description
+            );
+        });
+
+        document.addEventListener("pointermove", function(event) {
+
+            if (
+                !tooltipPinned &&
+                event.target.closest("[data-title]")
+            ) {
+                moveTooltip(event);
+            }
+        });
+
+        document.addEventListener("pointerout", function(event) {
+
+            const node = event.target.closest("[data-title]");
+
+            if (!node) return;
+
+            if (
+                event.relatedTarget instanceof Node &&
+                node.contains(event.relatedTarget)
+            ) {
+                return;
+            }
+
+            hideTooltip();
+        });
+
+        document.addEventListener("click", function(event) {
+
+            const node = event.target.closest("[data-title]");
+
+            if (!node) {
+                hideTooltip(true);
+                return;
+            }
+
+            tooltipPinned = true;
+
+            showTooltip(
+                event,
+                node.dataset.title,
+                node.dataset.description
+            );
+        });
+
+        document.addEventListener("focusin", function(event) {
+
+            const node = event.target.closest("[data-title]");
+
+            if (!node) return;
+
+            const rect = node.getBoundingClientRect();
+
+            tooltipPinned = false;
+
+            showTooltip(
+                {
+                    clientX: rect.left + rect.width / 2,
+                    clientY: rect.bottom
+                },
+                node.dataset.title,
+                node.dataset.description
+            );
+        });
+
+        document.addEventListener("focusout", function(event) {
+
+            if (event.target.closest("[data-title]")) {
+                hideTooltip(true);
+            }
+        });
+
+        // =============================================
+        // VẼ Ô CHỨC NĂNG
+        // =============================================
+
+        function drawNode(svg, config) {
+
+            const group = svgElement("g", {
+                class: "diagram-node"
+            });
+
+            const rect = svgElement("rect", {
+                x: config.x,
+                y: config.y,
+                width: config.width,
+                height: config.height,
+                rx: config.radius || 12,
+                fill: config.fill,
+                stroke: config.stroke || config.fill,
+                "stroke-width": config.strokeWidth || 1.5
+            });
+
+            group.appendChild(rect);
+
+            const lines = config.lines || [];
+
+            const lineHeight = config.lineHeight || 27;
+
+            const startY =
+                config.y +
+                config.height / 2 -
+                ((lines.length - 1) * lineHeight) / 2;
+
+            lines.forEach((line, index) => {
+
+                const text = svgElement("text", {
+                    x: config.x + config.width / 2,
+                    y: startY + index * lineHeight,
+                    "text-anchor": "middle",
+                    "dominant-baseline": "middle",
+                    "font-size": line.size || 20,
+                    "font-weight": line.bold ? "700" : "500",
+                    fill: line.color || "#ffffff"
+                }, line.text);
+
+                group.appendChild(text);
+            });
+
+            attachTooltip(
+                group,
+                config.title || lines[0].text,
+                config.note || ""
+            );
+
+            svg.appendChild(group);
+
+            return group;
+        }
+
+        // =============================================
+        // VẼ ĐƯỜNG NỐI CONG
+        // =============================================
+
+        function drawCurve(svg, x1, y1, x2, y2, color, width = 4) {
+
+            const middleX = (x1 + x2) / 2;
+
+            const path = svgElement("path", {
+                d: `
+                    M ${x1} ${y1}
+                    C ${middleX} ${y1},
+                      ${middleX} ${y2},
+                      ${x2} ${y2}
+                `,
+                fill: "none",
+                stroke: color,
+                "stroke-width": width,
+                "stroke-linecap": "round"
+            });
+
+            svg.appendChild(path);
+        }
+
+        // =============================================
+        // SƠ ĐỒ 01 - FUNCTION MAP
+        // =============================================
+
+        function createFunctionMap() {
+
+            const svg = document.getElementById("functionMap");
+
+            svg.replaceChildren();
+
+            const center = {
+                x: 635,
+                y: 315,
+                width: 230,
+                height: 135
+            };
+
+            const moduleWidth = 260;
+            const moduleHeight = 88;
+
+            const childWidth = 280;
+            const childHeight = 36;
+            const childGap = 8;
+
+            const rows = [110, 290, 470, 650];
+
+            const leftModuleX = 350;
+            const rightModuleX = 890;
+
+            const leftChildX = 35;
+            const rightChildX = 1185;
+
+            const leftModules = MODULES.slice(0, 4);
+            const rightModules = MODULES.slice(4, 8);
+
+            const layout = [];
+
+            // Xác định vị trí 4 phân hệ bên trái
+
+            leftModules.forEach((module, index) => {
+
+                layout.push({
+                    module: module,
+                    side: "left",
+                    x: leftModuleX,
+                    y: rows[index] - moduleHeight / 2,
+                    centerY: rows[index],
+                    childX: leftChildX
+                });
+            });
+
+            // Xác định vị trí 4 phân hệ bên phải
+
+            rightModules.forEach((module, index) => {
+
+                layout.push({
+                    module: module,
+                    side: "right",
+                    x: rightModuleX,
+                    y: rows[index] - moduleHeight / 2,
+                    centerY: rows[index],
+                    childX: rightChildX
+                });
+            });
+
+            // Vẽ toàn bộ đường nối trước các ô
+
+            layout.forEach(item => {
+
+                const module = item.module;
+                const isLeft = item.side === "left";
+
+                const moduleEdgeX = isLeft
+                    ? item.x + moduleWidth
+                    : item.x;
+
+                const centerEdgeX = isLeft
+                    ? center.x
+                    : center.x + center.width;
+
+                drawCurve(
+                    svg,
+                    moduleEdgeX,
+                    item.centerY,
+                    centerEdgeX,
+                    center.y + center.height / 2,
+                    module.color,
+                    5
+                );
+
+                const totalHeight =
+                    module.functions.length * childHeight +
+                    (module.functions.length - 1) * childGap;
+
+                const startY =
+                    item.centerY - totalHeight / 2;
+
+                module.functions.forEach((name, index) => {
+
+                    const childY =
+                        startY +
+                        index * (childHeight + childGap);
+
+                    const childCenterY =
+                        childY + childHeight / 2;
+
+                    const childEdgeX = isLeft
+                        ? item.childX + childWidth
+                        : item.childX;
+
+                    const moduleOuterX = isLeft
+                        ? item.x
+                        : item.x + moduleWidth;
+
+                    drawCurve(
+                        svg,
+                        childEdgeX,
+                        childCenterY,
+                        moduleOuterX,
+                        item.centerY,
+                        module.color,
+                        3
+                    );
+                });
+            });
+
+            // Vẽ các ô phân hệ và chức năng con
+
+            layout.forEach(item => {
+
+                const module = item.module;
+
+                drawNode(svg, {
+                    x: item.x,
+                    y: item.y,
+                    width: moduleWidth,
+                    height: moduleHeight,
+                    radius: 15,
+                    fill: module.color,
+                    lines: [
+                        {
+                            text: Number(module.number) + ". " + module.name,
+                            size: module.name.length > 15 ? 21 : 25,
+                            bold: true
+                        },
+                        {
+                            text: module.description,
+                            size: 21
+                        }
+                    ],
+                    lineHeight: 32,
+                    title: module.name + " - " + module.description,
+                    note: module.functions
+                        .map((name, index) => (index + 1) + ". " + name)
+                        .join("\n")
+                });
+
+                const totalHeight =
+                    module.functions.length * childHeight +
+                    (module.functions.length - 1) * childGap;
+
+                const startY =
+                    item.centerY - totalHeight / 2;
+
+                module.functions.forEach((name, index) => {
+
+                    drawNode(svg, {
+                        x: item.childX,
+                        y: startY + index * (childHeight + childGap),
+                        width: childWidth,
+                        height: childHeight,
+                        radius: 11,
+                        fill: lightColor(module.color),
+                        stroke: module.color,
+                        strokeWidth: 1.3,
+                        lines: [
+                            {
+                                text: name,
+                                size: 19,
+                                bold: true,
+                                color: "#17212b"
+                            }
+                        ],
+                        title: name,
+                        note: module.notes[index]
+                    });
+                });
+            });
+
+            // Ô trung tâm SMILE HR
+
+            drawNode(svg, {
+                x: center.x,
+                y: center.y,
+                width: center.width,
+                height: center.height,
+                radius: 20,
+                fill: "#17365D",
+                stroke: "#93C5FD",
+                strokeWidth: 3,
+                lineHeight: 29,
+                lines: [
+                    {
+                        text: "SMILE HR",
+                        size: 34,
+                        bold: true
+                    },
+                    {
+                        text: "HUMAN RESOURCE",
+                        size: 17
+                    },
+                    {
+                        text: "MANAGEMENT",
+                        size: 17
+                    }
+                ],
+                title: "SMILE HR",
+                note: "Hệ thống quản lý nhân sự, chấm công, phân ca, tiền lương và báo cáo."
+            });
+        }
+
+        // =============================================
+        // TẠO MŨI TÊN CHO BUSINESS FLOW
+        // =============================================
+
+        function createArrow(svg) {
+
+            const defs = svgElement("defs");
+
+            const marker = svgElement("marker", {
+                id: "flowArrow",
+                markerWidth: 10,
+                markerHeight: 10,
+                refX: 9,
+                refY: 5,
+                orient: "auto",
+                markerUnits: "userSpaceOnUse"
+            });
+
+            marker.appendChild(
+                svgElement("path", {
+                    d: "M 0 0 L 10 5 L 0 10 Z",
+                    fill: "#64748B"
+                })
+            );
+
+            defs.appendChild(marker);
+
+            svg.appendChild(defs);
+        }
+
+        // =============================================
+        // VẼ ĐƯỜNG LIÊN KẾT NGHIỆP VỤ
+        // =============================================
+
+        function drawFlowEdge(svg, config) {
+
+            const group = svgElement("g", {
+                class: "diagram-edge"
+            });
+
+            const visiblePath = svgElement("path", {
+                class: "visible-edge",
+                d: config.path,
+                fill: "none",
+                stroke: "#64748B",
+                "stroke-width": 2.5,
+                "stroke-linejoin": "round",
+                "marker-end": "url(#flowArrow)"
+            });
+
+            if (config.dashed) {
+                visiblePath.setAttribute("stroke-dasharray", "8 7");
+            }
+
+            group.appendChild(visiblePath);
+
+            // Tăng vùng nhận chuột của đường nối
+
+            group.appendChild(
+                svgElement("path", {
+                    d: config.path,
+                    fill: "none",
+                    stroke: "transparent",
+                    "stroke-width": 18,
+                    "pointer-events": "stroke"
+                })
+            );
+
+            if (config.label) {
+
+                const labelWidth = config.label.length * 8.1 + 18;
+
+                group.appendChild(
+                    svgElement("rect", {
+                        x: config.labelX - labelWidth / 2,
+                        y: config.labelY - 13,
+                        width: labelWidth,
+                        height: 26,
+                        rx: 5,
+                        fill: "#ffffff"
+                    })
+                );
+
+                group.appendChild(
+                    svgElement("text", {
+                        x: config.labelX,
+                        y: config.labelY,
+                        "text-anchor": "middle",
+                        "dominant-baseline": "middle",
+                        "font-size": 16,
+                        "font-weight": 500,
+                        fill: "#334155"
+                    }, config.label)
+                );
+            }
+
+            attachTooltip(
+                group,
+                config.label,
+                config.note
+            );
+
+            svg.appendChild(group);
+        }
+
+        // =============================================
+        // SƠ ĐỒ 02 - BUSINESS FLOW
+        // =============================================
+
+        function createBusinessFlow() {
+
+            const svg = document.getElementById("businessFlow");
+
+            svg.replaceChildren();
+
+            createArrow(svg);
+
+            const nodes = {
+                recruitment: {
+                    x: 450, y: 25, w: 300, h: 85
+                },
+                profile: {
+                    x: 450, y: 170, w: 300, h: 85
+                },
+                employees: {
+                    x: 450, y: 315, w: 300, h: 85
+                },
+                timekeeping: {
+                    x: 55, y: 490, w: 280, h: 85
+                },
+                roster: {
+                    x: 865, y: 490, w: 280, h: 85
+                },
+                attendance: {
+                    x: 450, y: 650, w: 300, h: 85
+                },
+                salary: {
+                    x: 450, y: 850, w: 300, h: 85
+                },
+                reports: {
+                    x: 865, y: 850, w: 280, h: 85
+                }
+            };
+
+            const edges = [
+
+                {
+                    path: "M600 110 V170",
+                    label: "Ứng viên trúng tuyển",
+                    labelX: 710,
+                    labelY: 140,
+                    note: "Thông tin ứng viên trúng tuyển phục vụ việc lập hồ sơ nhân viên."
+                },
+
+                {
+                    path: "M600 255 V315",
+                    label: "Hồ sơ nhân sự",
+                    labelX: 690,
+                    labelY: 285,
+                    note: "Hồ sơ nhân viên là cơ sở để quản lý thông tin và các chế độ nhân sự."
+                },
+
+                {
+                    path: "M450 357 H195 V490",
+                    label: "Thông tin nhân viên",
+                    labelX: 320,
+                    labelY: 345,
+                    note: "Thông tin nhân viên phục vụ việc nhận diện và quản lý dữ liệu chấm công."
+                },
+
+                {
+                    path: "M750 357 H1005 V490",
+                    label: "Danh sách nhân viên",
+                    labelX: 880,
+                    labelY: 345,
+                    note: "Danh sách nhân viên được sử dụng khi xây dựng lịch phân ca."
+                },
+
+                {
+                    path: "M195 575 V692 H450",
+                    label: "Giờ vào ra thực tế",
+                    labelX: 320,
+                    labelY: 680,
+                    note: "Dữ liệu giờ vào ra là một trong các nguồn thông tin phục vụ tính công."
+                },
+
+                {
+                    path: "M1005 575 V692 H750",
+                    label: "Lịch phân ca",
+                    labelX: 880,
+                    labelY: 680,
+                    note: "Lịch phân ca là cơ sở xác định thời gian làm việc theo kế hoạch."
+                },
+
+                {
+                    path: "M600 400 V650",
+                    label: "Phép, nghỉ bù, ngày nghỉ",
+                    labelX: 600,
+                    labelY: 540,
+                    note: "Thông tin phép và ngày nghỉ được xem xét trong quá trình tổng hợp bảng công."
+                },
+
+                {
+                    path: "M480 400 H390 V892 H450",
+                    label: "Thông tin và chế độ lương",
+                    labelX: 300,
+                    labelY: 800,
+                    note: "Thông tin nhân viên và các chế độ áp dụng là cơ sở phục vụ nghiệp vụ tính lương."
+                },
+
+                {
+                    path: "M600 735 V850",
+                    label: "Ngày công, tăng ca",
+                    labelX: 705,
+                    labelY: 785,
+                    note: "Kết quả bảng công và thời gian tăng ca phục vụ nghiệp vụ tính lương."
+                },
+
+                {
+                    path: "M750 375 H1175 V875 H1145",
+                    label: "Dữ liệu nhân sự",
+                    labelX: 1000,
+                    labelY: 405,
+                    dashed: true,
+                    note: "Thông tin nhân sự được tổng hợp phục vụ các báo cáo liên quan."
+                },
+
+                {
+                    path: "M750 715 H1005 V850",
+                    label: "Dữ liệu bảng công",
+                    labelX: 900,
+                    labelY: 735,
+                    dashed: true,
+                    note: "Kết quả bảng công phục vụ báo cáo chấm công."
+                },
+
+                {
+                    path: "M750 892 H865",
+                    label: "Kết quả lương",
+                    labelX: 807,
+                    labelY: 875,
+                    dashed: true,
+                    note: "Kết quả tính lương phục vụ báo cáo tiền lương."
+                }
+            ];
+
+            // Vẽ đường liên kết trước
+
+            edges.forEach(edge => {
+                drawFlowEdge(svg, edge);
+            });
+
+            // Vẽ các phân hệ
+
+            MODULES.forEach((module, index) => {
+
+                const position = nodes[module.id];
+
+                if (!position) return;
+
+                const letter = String.fromCharCode(65 + index);
+
+                drawNode(svg, {
+                    x: position.x,
+                    y: position.y,
+                    width: position.w,
+                    height: position.h,
+                    radius: 13,
+                    fill: module.color,
+                    lineHeight: 30,
+                    lines: [
+                        {
+                            text: letter + ". " + module.name,
+                            size: module.name.length > 15 ? 22 : 25,
+                            bold: true
+                        },
+                        {
+                            text: module.description,
+                            size: 20
+                        }
+                    ],
+                    title: module.name + " - " + module.description,
+                    note: module.functions
+                        .map((name, i) => name + ": " + module.notes[i])
+                        .join("\n\n")
+                });
+            });
+
+            // Chú thích đường nối
+
+            svg.appendChild(
+                svgElement("line", {
+                    x1: 65,
+                    y1: 955,
+                    x2: 125,
+                    y2: 955,
+                    stroke: "#64748B",
+                    "stroke-width": 3
+                })
+            );
+
+            svg.appendChild(
+                svgElement("text", {
+                    x: 140,
+                    y: 960,
+                    "font-size": 16,
+                    fill: "#475569"
+                }, "Luồng nghiệp vụ")
+            );
+
+            svg.appendChild(
+                svgElement("line", {
+                    x1: 350,
+                    y1: 955,
+                    x2: 410,
+                    y2: 955,
+                    stroke: "#64748B",
+                    "stroke-width": 3,
+                    "stroke-dasharray": "8 7"
+                })
+            );
+
+            svg.appendChild(
+                svgElement("text", {
+                    x: 425,
+                    y: 960,
+                    "font-size": 16,
+                    fill: "#475569"
+                }, "Dữ liệu phục vụ báo cáo")
+            );
+        }
+
+        // =============================================
+        // XEM TOÀN MÀN HÌNH
+        // =============================================
+
+        function openDiagram(id) {
+
+            hideTooltip(true);
+
+            const original = document.getElementById(id);
+
+            const clone = original.cloneNode(true);
+
+            clone.removeAttribute("id");
+
+            // Đổi ID marker để không trùng với sơ đồ gốc.
+
+            clone.querySelectorAll("marker[id]").forEach(marker => {
+
+                const oldId = marker.id;
+                const newId = "viewer-" + oldId;
+
+                marker.id = newId;
+
+                clone.querySelectorAll("[marker-end]").forEach(path => {
+
+                    if (
+                        path.getAttribute("marker-end") ===
+                        `url(#${oldId})`
+                    ) {
+                        path.setAttribute(
+                            "marker-end",
+                            `url(#${newId})`
+                        );
+                    }
+                });
+            });
+
+            clone.style.width = "100%";
+            clone.style.maxWidth = "none";
+
+            const viewerContent =
+                document.getElementById("viewerContent");
+
+            viewerContent.replaceChildren(clone);
+
+            document.getElementById("diagramViewer")
+                .classList.add("open");
 
             document.body.style.overflow = "hidden";
 
             resetZoom();
-
         }
 
-        function closeImage() {
+        function closeDiagram() {
 
-            document.getElementById("imageViewer")
+            hideTooltip(true);
+
+            document.getElementById("diagramViewer")
                 .classList.remove("open");
 
-            document.body.style.overflow = "";
+            document.getElementById("viewerContent")
+                .replaceChildren();
 
+            document.body.style.overflow = "";
         }
 
-        function zoomImage(amount) {
+        function zoomDiagram(amount) {
 
             currentZoom = Math.max(
                 30,
                 Math.min(300, currentZoom + amount)
             );
 
-            document.getElementById("viewerImage")
-                .style.width = currentZoom + "%";
+            const svg =
+                document.querySelector("#viewerContent svg");
+
+            if (svg) {
+                svg.style.width = currentZoom + "%";
+            }
 
             document.getElementById("zoomLevel")
                 .textContent = currentZoom + "%";
 
+            hideTooltip(true);
         }
 
         function resetZoom() {
 
             currentZoom = 100;
 
-            document.getElementById("viewerImage")
-                .style.width = "100%";
+            const svg =
+                document.querySelector("#viewerContent svg");
+
+            if (svg) {
+                svg.style.width = "100%";
+            }
 
             document.getElementById("zoomLevel")
                 .textContent = "100%";
 
-            document.querySelector(".viewer-content")
+            document.getElementById("viewerContent")
                 .scrollTo(0, 0);
-
         }
+
+        // =============================================
+        // TẢI SƠ ĐỒ DƯỚI DẠNG SVG
+        // =============================================
+
+        function downloadDiagram(id) {
+
+            const svg =
+                document.getElementById(id).cloneNode(true);
+
+            svg.setAttribute(
+                "xmlns",
+                "http://www.w3.org/2000/svg"
+            );
+
+            svg.setAttribute(
+                "font-family",
+                "Segoe UI, Arial, sans-serif"
+            );
+
+            const viewBox = svg
+                .getAttribute("viewBox")
+                .split(/\s+/);
+
+            svg.setAttribute("width", viewBox[2]);
+            svg.setAttribute("height", viewBox[3]);
+
+            const serializer = new XMLSerializer();
+
+            const source = serializer.serializeToString(svg);
+
+            const blob = new Blob(
+                [source],
+                { type: "image/svg+xml;charset=utf-8" }
+            );
+
+            const objectURL = URL.createObjectURL(blob);
+
+            const link = document.createElement("a");
+
+            link.href = objectURL;
+
+            link.download = id === "functionMap"
+                ? "SMILE_HR_Function_Map.svg"
+                : "SMILE_HR_Business_Process.svg";
+
+            document.body.appendChild(link);
+
+            link.click();
+
+            link.remove();
+
+            setTimeout(() => {
+                URL.revokeObjectURL(objectURL);
+            }, 1000);
+        }
+
+        // =============================================
+        // SỰ KIỆN BÀN PHÍM
+        // =============================================
 
         document.addEventListener("keydown", function(event) {
 
             if (event.key === "Escape") {
-
-                closeImage();
-
+                hideTooltip(true);
+                closeDiagram();
             }
 
+            if (
+                event.key === "Enter" ||
+                event.key === " "
+            ) {
+
+                const node =
+                    event.target.closest("[data-title]");
+
+                if (!node) return;
+
+                event.preventDefault();
+
+                const rect = node.getBoundingClientRect();
+
+                tooltipPinned = true;
+
+                showTooltip(
+                    {
+                        clientX: rect.left + rect.width / 2,
+                        clientY: rect.bottom
+                    },
+                    node.dataset.title,
+                    node.dataset.description
+                );
+            }
         });
+
+        // =============================================
+        // SIDEBAR ACTIVE
+        // =============================================
 
         const menuLinks =
             document.querySelectorAll(".sidebar a");
 
-        menuLinks.forEach(function(link) {
+        menuLinks.forEach(link => {
 
             link.addEventListener("click", function() {
 
-                menuLinks.forEach(function(item) {
-
+                menuLinks.forEach(item => {
                     item.classList.remove("active");
-
                 });
 
                 link.classList.add("active");
-
             });
-
         });
+
+        // =============================================
+        // KHỞI TẠO HAI SƠ ĐỒ
+        // =============================================
+
+        createFunctionMap();
+        createBusinessFlow();
 
     </script>
 
 </body>
-
 </html>

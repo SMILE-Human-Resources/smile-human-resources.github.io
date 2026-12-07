@@ -1,4 +1,3 @@
-
 from pathlib import Path
 from jinja2 import Environment, FileSystemLoader
 
@@ -17,6 +16,11 @@ MODULES = [
             "Hồ sơ ứng viên",
             "Quản lý tuyển dụng",
             "Kế hoạch tuyển dụng"
+        ],
+        "notes": [
+            "Khai báo, lưu trữ và quản lý thông tin ứng viên.",
+            "Theo dõi quá trình tuyển dụng và kết quả ứng viên.",
+            "Lập kế hoạch tuyển dụng theo nhu cầu nhân sự."
         ]
     },
     {
@@ -29,6 +33,11 @@ MODULES = [
             "Hồ sơ nhân viên",
             "Thử việc và kiêm nhiệm",
             "Điều chuyển nhân sự"
+        ],
+        "notes": [
+            "Quản lý thông tin cá nhân và hồ sơ nhân viên.",
+            "Theo dõi thời gian thử việc và vị trí kiêm nhiệm.",
+            "Quản lý nghiệp vụ điều chuyển nhân viên."
         ]
     },
     {
@@ -42,6 +51,12 @@ MODULES = [
             "Thông tin nhân viên",
             "Theo dõi thời hạn",
             "Quản lý đào tạo"
+        ],
+        "notes": [
+            "Quản lý phép năm, ngày nghỉ và nghỉ bù.",
+            "Tra cứu thông tin phục vụ quản lý nhân viên.",
+            "Theo dõi thời hạn hợp đồng, visa và chứng chỉ.",
+            "Quản lý kế hoạch và lịch đào tạo nhân viên."
         ]
     },
     {
@@ -52,8 +67,11 @@ MODULES = [
         "color": "#DC2626",
         "functions": [
             "Lấy dữ liệu",
-            "Kiểm tra chấm công",
-            "Điều chỉnh dữ liệu"
+            "Kiểm tra chấm công"
+        ],
+        "notes": [
+            "Tiếp nhận dữ liệu giờ vào ra từ máy chấm công.",
+            "Kiểm tra đi muộn, về sớm và thiếu lượt chấm công."
         ]
     },
     {
@@ -65,6 +83,10 @@ MODULES = [
         "functions": [
             "Phân ca làm việc",
             "Quản lý suất ăn"
+        ],
+        "notes": [
+            "Thiết lập lịch và ca làm việc cho nhân viên.",
+            "Lập kế hoạch và điều chỉnh suất ăn nhân viên."
         ]
     },
     {
@@ -77,6 +99,11 @@ MODULES = [
             "Tính công",
             "Bảng công tổng hợp",
             "Bảng công chi tiết"
+        ],
+        "notes": [
+            "Tổng hợp dữ liệu phục vụ tính ngày công.",
+            "Xem kết quả tổng hợp công theo kỳ.",
+            "Kiểm tra dữ liệu công của nhân viên theo từng ngày."
         ]
     },
     {
@@ -89,6 +116,11 @@ MODULES = [
             "Thu nhập và khấu trừ",
             "Tính lương",
             "Phiếu lương"
+        ],
+        "notes": [
+            "Quản lý các khoản thu nhập và khấu trừ.",
+            "Tính lương dựa trên bảng công và chế độ áp dụng.",
+            "Xem kết quả tiền lương của nhân viên."
         ]
     },
     {
@@ -101,6 +133,11 @@ MODULES = [
             "Báo cáo nhân sự",
             "Báo cáo chấm công",
             "Báo cáo tiền lương"
+        ],
+        "notes": [
+            "Tổng hợp và tra cứu thông tin nhân sự.",
+            "Theo dõi kết quả chấm công của nhân viên.",
+            "Tổng hợp kết quả tiền lương."
         ]
     }
 ]
